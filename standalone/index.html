@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siwar Ghammem — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Siwar Ghammem</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#cv" class="btn-primary">Go to CV</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Business Computing Student | Aspiring IT Professional</p>
+          <h1>Building ideas into <span class="italic-pink">digital experiences.</span></h1>
+          <p class="lead">
+            Second-year Business Computing student (Group G3) at ESSECT, Tunisia. Combining
+            programming fundamentals, web development, and structured project coordination.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">Explore Projects</a>
+            <a href="#cv" class="btn-outline">Go to CV</a>
+            <a href="#contact" class="btn-ghost">Contact Me</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <p class="panel-label">Portfolio Profile</p>
+          <h2>Siwar Ghammem</h2>
+          <p class="muted">ESSECT Tunis · Group G3</p>
+          <hr />
+          <p class="muted">Gammarth, Tunisia · Open to IT internships &amp; projects</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <span class="section-index">01. About Me</span>
+        <h2 class="section-title">Bridging business strategy with thoughtful software execution.</h2>
+        <div class="about-grid">
+          <div>
+            <p class="prose">
+              I am an ambitious, creative, and motivated student passionate about technology,
+              programming, and digital innovation. Studying Business Computing at ESSECT allows
+              me to connect technical implementation with business analysis and management.
+            </p>
+            <p class="prose">
+              My goal is to grow into an IT Project Manager and software-minded professional—combining
+              hands-on coding in web technologies, C, Java, and SQL with teamwork and adaptability.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Languages</h3>
+            <ul class="lang-list">
+              <li><span>French</span><span class="muted">Intermediate</span></li>
+              <li><span>English</span><span class="muted">Intermediate</span></li>
+              <li><span>Turkish</span><span class="muted">Good proficiency</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <span class="section-index">02. Skills &amp; Interests</span>
+        <h2 class="section-title">Technical Toolkit &amp; Personal Strengths</h2>
+        <div class="skills-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="all">All</button>
+          <button class="tab-btn" data-tab="technical">Technical</button>
+          <button class="tab-btn" data-tab="soft">Soft Skills</button>
+          <button class="tab-btn" data-tab="interests">Interests</button>
+        </div>
+        <div class="skills-grid">
+          <div class="card skill-group" data-group="technical">
+            <h3>Technical Skills</h3>
+            <ul class="skill-list">
+              <li class="skill-item">HTML</li>
+              <li class="skill-item">CSS</li>
+              <li class="skill-item">JavaScript</li>
+              <li class="skill-item">C</li>
+              <li class="skill-item">Java</li>
+              <li class="skill-item">SQL</li>
+              <li class="skill-item">Git</li>
+              <li class="skill-item">GitHub</li>
+              <li class="skill-item">UML</li>
+              <li class="skill-item">Canva</li>
+              <li class="skill-item">Excel</li>
+              <li class="skill-item">PowerPoint</li>
+            </ul>
+          </div>
+          <div class="card skill-group" data-group="soft">
+            <h3>Soft Skills</h3>
+            <ul class="skill-list">
+              <li class="skill-item">Communication</li>
+              <li class="skill-item">Teamwork</li>
+              <li class="skill-item">Adaptability</li>
+              <li class="skill-item">Creativity</li>
+              <li class="skill-item">Problem Solving</li>
+            </ul>
+          </div>
+          <div class="card skill-group" data-group="interests">
+            <h3>Interests</h3>
+            <ul class="skill-list">
+              <li class="skill-item">Web Development</li>
+              <li class="skill-item">Data Analytics</li>
+              <li class="skill-item">Business Analysis</li>
+              <li class="skill-item">Cybersecurity</li>
+              <li class="skill-item">Information Systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <span class="section-index">03. Projects</span>
+        <h2 class="section-title">Selected Academic &amp; Development Work</h2>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div class="project-preview">
+              <div class="screenshot-placeholder">
+                <span>Screenshot Placeholder</span>
+                <strong>Falousa Food</strong>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="meta-line">2026 · HTML / CSS / JavaScript</div>
+              <h3>Falousa Food</h3>
+              <p>Responsive restaurant website with dynamic menu showcase and integrated chatbot.</p>
+              <div class="project-links">
+                <a href="https://github.com/your-username/falousa-food" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-preview">
+              <div class="screenshot-placeholder">
+                <span>Screenshot Placeholder</span>
+                <strong>Workshop Management System</strong>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="meta-line">2025 – 2026 · C Programming</div>
+              <h3>Workshop Management System</h3>
+              <p>Structured workshop inventory and record management system built in C.</p>
+              <div class="project-links">
+                <a href="https://github.com/your-username/workshop-management-c" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-preview">
+              <div class="screenshot-placeholder">
+                <span>Screenshot Placeholder</span>
+                <strong>ESSECT Info Club Website</strong>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="meta-line">2026 · HTML / CSS / JavaScript</div>
+              <h3>ESSECT Info Club Website</h3>
+              <p>Modern student tech club portal for events, workshops, and member announcements.</p>
+              <div class="project-links">
+                <a href="https://github.com/your-username/essect-info-club" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5, 6, 7. EDUCATION, CERTIFICATIONS & LEADERSHIP -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <span class="section-index">04. Education &amp; Certifications</span>
+        <h2 class="section-title">Academic Path &amp; Credentials</h2>
+        <div class="two-col">
+          <div>
+            <h3 class="subhead">Education</h3>
+            <div class="timeline-item">
+              <div class="meta-line">2026 – Present · Group G3</div>
+              <h3>Second Year Business Computing</h3>
+              <p class="institution">ESSECT — École Supérieure des Sciences Économiques et Commerciales de Tunis</p>
+              <p class="muted">Management, Digital Economy, Accounting, Computer Architecture, Databases &amp; AI.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="meta-line">2025</div>
+              <h3>Baccalauréat in Economics</h3>
+              <p class="institution">Tunisia</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subhead">Certifications</h3>
+            <div class="stack">
+              <div class="card">
+                <div class="meta-line">November 2026 · Completed</div>
+                <h3>Hedera Business Foundation Certificate of Completion</h3>
+                <p class="muted">Infolab · The Hashgraph Association</p>
+              </div>
+              <div class="card">
+                <div class="meta-line">November 2026 · Completed</div>
+                <h3>Hedera Certified Developer Associate (HCDA) &amp; HCF</h3>
+                <p class="muted">The Hashgraph Association</p>
+              </div>
+              <div class="card">
+                <div class="meta-line">2025 – 2026</div>
+                <h3>Pix Digital Competencies &amp; MTA (In Progress)</h3>
+                <p class="muted">Pix / Microsoft</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="leadership-block">
+          <span class="section-index">05. Leadership &amp; Activities</span>
+          <h2 class="section-title">Community &amp; International Engagement</h2>
+          <div class="three-col">
+            <div class="card">
+              <div class="meta-line">Active Member</div>
+              <h3>Enactus ESSECT</h3>
+              <p class="muted">External Relations Department — organizing SME and club anniversary events.</p>
+            </div>
+            <div class="card">
+              <div class="meta-line">Since 2019</div>
+              <h3>Tunisian Scouts</h3>
+              <p class="muted">Developing teamwork, civic leadership, and responsibility since 2019.</p>
+            </div>
+            <div class="card">
+              <div class="meta-line">2024</div>
+              <h3>Jamboree 2024</h3>
+              <p class="muted">International team participation connecting Tunisia, Algeria, and Morocco.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CV -->
+    <section id="cv" class="section">
+      <div class="container">
+        <div class="card cv-box">
+          <div>
+            <span class="section-index">06. Curriculum Vitae</span>
+            <h2 class="section-title">Curriculum Vitae</h2>
+            <p class="prose">Download or preview my complete CV PDF directly.</p>
+          </div>
+          <div class="cv-actions">
+            <a href="../public/assets/aistudio/CV_Siwar_Ghammem__4__6da4f1da.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Preview CV</a>
+            <a href="../public/assets/aistudio/CV_Siwar_Ghammem__4__6da4f1da.pdf" download="CV_Siwar_Ghammem.pdf" class="btn-primary">Download CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <span class="section-index">07. Contact</span>
+        <h2 class="section-title">Let's build something meaningful together.</h2>
+        <p class="prose">Reach out via LinkedIn, GitHub, or email.</p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn</a>
+          <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
+          <a href="mailto:siwarghammem8@gmail.com" class="btn-primary">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Siwar Ghammem. ESSECT Business Computing (Group G3).</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -5,8 +5,15 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(({command}) => {
+  const base =
+    command === 'serve'
+      ? '/'
+      : process.env.GITHUB_ACTIONS === 'true'
+        ? '/siwar-portflio/'
+        : './';
+
   return {
-    base: command === 'build' ? '/siwar-portflio/' : '/',
+    base,
     plugins: [
       react(),
       tailwindcss(),

@@ -297,21 +297,54 @@ export function loadPortfolioData(): PortfolioData {
       ...DEFAULT_PORTFOLIO_DATA,
       ...parsed,
       home: { ...DEFAULT_PORTFOLIO_DATA.home, ...parsed.home },
-      about: { ...DEFAULT_PORTFOLIO_DATA.about, ...parsed.about },
-      skills: { ...DEFAULT_PORTFOLIO_DATA.skills, ...parsed.skills },
+      about: {
+        ...DEFAULT_PORTFOLIO_DATA.about,
+        ...parsed.about,
+        paragraphs: Array.isArray(parsed.about?.paragraphs)
+          ? parsed.about.paragraphs
+          : DEFAULT_PORTFOLIO_DATA.about.paragraphs,
+        languages: Array.isArray(parsed.about?.languages)
+          ? parsed.about.languages
+          : DEFAULT_PORTFOLIO_DATA.about.languages,
+        focusAreas: Array.isArray(parsed.about?.focusAreas)
+          ? parsed.about.focusAreas
+          : DEFAULT_PORTFOLIO_DATA.about.focusAreas,
+      },
+      skills: {
+        technical: Array.isArray(parsed.skills?.technical)
+          ? parsed.skills.technical
+          : DEFAULT_PORTFOLIO_DATA.skills.technical,
+        soft: Array.isArray(parsed.skills?.soft)
+          ? parsed.skills.soft
+          : DEFAULT_PORTFOLIO_DATA.skills.soft,
+        interests: Array.isArray(parsed.skills?.interests)
+          ? parsed.skills.interests
+          : DEFAULT_PORTFOLIO_DATA.skills.interests,
+      },
       cv: {
         ...DEFAULT_PORTFOLIO_DATA.cv,
         ...parsed.cv,
+        summaryPoints: Array.isArray(parsed.cv?.summaryPoints)
+          ? parsed.cv.summaryPoints
+          : DEFAULT_PORTFOLIO_DATA.cv.summaryPoints,
         fileUrl:
-          parsed.cv?.fileUrl && !parsed.cv.fileUrl.startsWith('/assets/')
+          parsed.cv?.fileUrl && parsed.cv.fileUrl.startsWith('data:')
             ? parsed.cv.fileUrl
             : DEFAULT_PORTFOLIO_DATA.cv.fileUrl,
       },
       contact: { ...DEFAULT_PORTFOLIO_DATA.contact, ...parsed.contact },
-      projects: parsed.projects ?? DEFAULT_PORTFOLIO_DATA.projects,
-      education: parsed.education ?? DEFAULT_PORTFOLIO_DATA.education,
-      certifications: parsed.certifications ?? DEFAULT_PORTFOLIO_DATA.certifications,
-      leadership: parsed.leadership ?? DEFAULT_PORTFOLIO_DATA.leadership,
+      projects: Array.isArray(parsed.projects)
+        ? parsed.projects
+        : DEFAULT_PORTFOLIO_DATA.projects,
+      education: Array.isArray(parsed.education)
+        ? parsed.education
+        : DEFAULT_PORTFOLIO_DATA.education,
+      certifications: Array.isArray(parsed.certifications)
+        ? parsed.certifications
+        : DEFAULT_PORTFOLIO_DATA.certifications,
+      leadership: Array.isArray(parsed.leadership)
+        ? parsed.leadership
+        : DEFAULT_PORTFOLIO_DATA.leadership,
     };
   } catch {
     return DEFAULT_PORTFOLIO_DATA;

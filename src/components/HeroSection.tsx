@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, FileText, Mail, MapPin, GraduationCap } from 'lucide-react';
 import type { PortfolioData } from '../data/portfolioData';
@@ -18,6 +19,7 @@ const MARQUEE_TOPICS = [
 ];
 
 export default function HeroSection({ home }: HeroSectionProps) {
+  const [photoError, setPhotoError] = useState(false);
   const headlineParts = home.headline.split('digital experiences.');
   const hasStyledSplit = headlineParts.length === 2;
 
@@ -83,37 +85,50 @@ export default function HeroSection({ home }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Right Profile Visual Card */}
+          {/* Right Profile Visual Card with Personal Portrait */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <div className="pink-card-glow relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#14121B] p-7">
+            <div className="pink-card-glow relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#14121B] p-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#F28AB9]/15 blur-3xl"
               />
 
-              <div className="relative flex items-start justify-between gap-4 border-b border-white/10 pb-6">
-                <div>
-                  <span className="font-mono text-xs text-[#F28AB9]">Portfolio Profile</span>
-                  <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#F7F5F9]">
-                    {home.name}
-                  </h2>
-                  <p className="mt-1 text-sm text-[#B6AFC5]">ESSECT · Group G3</p>
-                </div>
+              {/* Portrait Container */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#F28AB9]/25 bg-[#0C0B10]">
+                {!photoError && home.photoUrl ? (
+                  <img
+                    src={home.photoUrl}
+                    alt={`${home.name} — Business Computing Student`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setPhotoError(true)}
+                    className="h-full w-full object-cover object-[50%_24%]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1B1825] to-[#0C0B10] font-serif text-4xl font-semibold italic text-[#F28AB9]">
+                    SG
+                  </div>
+                )}
 
                 <div
                   aria-hidden="true"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F28AB9]/30 bg-[#1B1825] font-serif text-xl font-semibold italic text-[#F28AB9] shadow-[0_0_24px_-8px_rgba(242,138,185,0.5)]"
-                >
-                  SG
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0B10]/90 via-[#0C0B10]/20 to-transparent"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <p className="font-mono text-xs text-[#F28AB9]">ESSECT · Group G3</p>
+                  <h2 className="mt-0.5 text-xl font-bold tracking-tight text-[#F7F5F9]">
+                    {home.name}
+                  </h2>
                 </div>
               </div>
 
-              <div className="relative my-6 space-y-4">
+              {/* Compact Profile Metadata Below Portrait */}
+              <div className="relative mt-5 space-y-3 border-t border-white/10 pt-5">
                 <div className="flex items-start gap-3 text-sm">
                   <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#F28AB9]" aria-hidden="true" />
                   <div>
@@ -130,16 +145,6 @@ export default function HeroSection({ home }: HeroSectionProps) {
                     <p className="font-medium text-[#F7F5F9]">{home.location}</p>
                     <p className="text-xs text-[#837B95]">{home.availability}</p>
                   </div>
-                </div>
-              </div>
-
-              <div className="relative rounded-xl border border-white/8 bg-[#0C0B10]/70 p-4 font-mono text-xs leading-relaxed text-[#B6AFC5]">
-                <div className="mb-1.5 text-[#837B95]">profile.summary</div>
-                <div>
-                  <span className="text-[#F28AB9]">focus</span>: &quot;IT Project Management &amp; Web&quot;
-                </div>
-                <div>
-                  <span className="text-[#F28AB9]">stack</span>: [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JS&quot;, &quot;C&quot;, &quot;Java&quot;, &quot;SQL&quot;]
                 </div>
               </div>
             </div>

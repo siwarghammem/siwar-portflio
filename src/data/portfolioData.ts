@@ -45,6 +45,7 @@ export interface PortfolioData {
     intro: string;
     location: string;
     availability: string;
+    photoUrl: string;
   };
   about: {
     heading: string;
@@ -87,6 +88,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       'Second-year Business Computing student (Group G3) at ESSECT, Tunisia. I combine programming fundamentals, web development, and structured project coordination to transform ideas into clean, user-centered digital products.',
     location: 'Gammarth, Tunisia',
     availability: 'Open to IT internships & collaborative tech projects',
+    photoUrl: `${((typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/') || '/').replace(/\/?$/, '/')}assets/aistudio/WhatsApp_Image_2026-12-09_at_19.31.17_6f646b14.jpeg`,
   },
   about: {
     heading: 'Bridging business strategy with thoughtful software execution.',
@@ -265,7 +267,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     title: 'Curriculum Vitae',
     subtitle:
       'Review my academic background, technical stack, certifications, and associative leadership in one structured document.',
-    fileUrl: `${import.meta.env.BASE_URL}assets/aistudio/CV_Siwar_Ghammem__4__6da4f1da.pdf`,
+    fileUrl: `${((typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/') || '/').replace(/\/?$/, '/')}assets/aistudio/CV_Siwar_Ghammem__4__6da4f1da.pdf`,
     fileName: 'CV_Siwar_Ghammem.pdf',
     lastUpdated: '2026',
     summaryPoints: [
@@ -296,7 +298,14 @@ export function loadPortfolioData(): PortfolioData {
     return {
       ...DEFAULT_PORTFOLIO_DATA,
       ...parsed,
-      home: { ...DEFAULT_PORTFOLIO_DATA.home, ...parsed.home },
+      home: {
+        ...DEFAULT_PORTFOLIO_DATA.home,
+        ...parsed.home,
+        photoUrl:
+          parsed.home?.photoUrl && parsed.home.photoUrl.startsWith('data:')
+            ? parsed.home.photoUrl
+            : DEFAULT_PORTFOLIO_DATA.home.photoUrl,
+      },
       about: {
         ...DEFAULT_PORTFOLIO_DATA.about,
         ...parsed.about,

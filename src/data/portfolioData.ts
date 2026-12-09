@@ -265,7 +265,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     title: 'Curriculum Vitae',
     subtitle:
       'Review my academic background, technical stack, certifications, and associative leadership in one structured document.',
-    fileUrl: '/assets/aistudio/CV_Siwar_Ghammem__4__6da4f1da.pdf',
+    fileUrl: `${import.meta.env.BASE_URL}assets/aistudio/CV_Siwar_Ghammem__4__6da4f1da.pdf`,
     fileName: 'CV_Siwar_Ghammem.pdf',
     lastUpdated: '2026',
     summaryPoints: [
@@ -280,8 +280,8 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     subheading:
       'Whether you would like to collaborate on a web project, discuss an internship opportunity, or connect about Business Computing and IT initiatives, feel free to reach out.',
     email: 'siwarghammem8@gmail.com',
-    linkedinUrl: 'https://www.linkedin.com/in/your-linkedin-profile',
-    githubUrl: 'https://github.com/your-github-username',
+    linkedinUrl: 'https://www.linkedin.com/in/siwar-ghammem-270a32450',
+    githubUrl: 'https://github.com/siwarghammem',
   },
 };
 
@@ -299,7 +299,14 @@ export function loadPortfolioData(): PortfolioData {
       home: { ...DEFAULT_PORTFOLIO_DATA.home, ...parsed.home },
       about: { ...DEFAULT_PORTFOLIO_DATA.about, ...parsed.about },
       skills: { ...DEFAULT_PORTFOLIO_DATA.skills, ...parsed.skills },
-      cv: { ...DEFAULT_PORTFOLIO_DATA.cv, ...parsed.cv },
+      cv: {
+        ...DEFAULT_PORTFOLIO_DATA.cv,
+        ...parsed.cv,
+        fileUrl:
+          parsed.cv?.fileUrl && !parsed.cv.fileUrl.startsWith('/assets/')
+            ? parsed.cv.fileUrl
+            : DEFAULT_PORTFOLIO_DATA.cv.fileUrl,
+      },
       contact: { ...DEFAULT_PORTFOLIO_DATA.contact, ...parsed.contact },
       projects: parsed.projects ?? DEFAULT_PORTFOLIO_DATA.projects,
       education: parsed.education ?? DEFAULT_PORTFOLIO_DATA.education,
